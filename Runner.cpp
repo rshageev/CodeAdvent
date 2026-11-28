@@ -94,7 +94,8 @@ namespace Solutions
 				if (!res.empty()) {
 					status = (result == res) ? "\033[32mOK\033[0m" : "\033[31mERROR\033[0m";
 				}
-				std::cout << std::format("  {:<12.12s} {} {}\n", in + ":", result, status);
+				auto time_ms = std::chrono::duration<double, std::milli>(time).count();
+				std::cout << std::format("  {:<12.12s} {}: {} [{:.3f}ms]\n", in, result, status, time_ms);
 			}
 			else {
 				std::cout << "  {}:\t <file is missing>\n";

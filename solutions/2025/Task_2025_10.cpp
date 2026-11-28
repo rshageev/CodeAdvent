@@ -121,6 +121,6 @@ namespace
         return Sum(ReadData(input) | stdv::transform(configure));
     }
 
-    REGISTER_SOLUTION(2025, 10, 1, std::bind_front(Solve, Configure1_BFS));
-    REGISTER_SOLUTION(2025, 10, 2, std::bind_front(Solve, Configure2_Z3));
+    REGISTER_SOLUTION(2025, 10, 1, std::bind_front(Solve, Configure1_BFS), "bfs");
+    REGISTER_SOLUTION(2025, 10, 2, std::bind_front(Solve, Configure2_Z3), "z3");
 }

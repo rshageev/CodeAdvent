@@ -20,6 +20,11 @@ namespace
 
     class RangesMap
     {
+        auto FindRangePair(IdxType v) const {
+            return stdr::find_if(ranges, [v](const auto& r) {
+                return v >= r.in && v < (r.in + r.size);
+                });
+        }
     public:
         void Add(RangePair rng)
         {
@@ -70,13 +75,7 @@ namespace
             }
         }
     private:
-        std::vector<RangePair> ranges;
-
-        auto FindRangePair(IdxType v) const {
-            return stdr::find_if(ranges, [v](const auto& r) {
-                return v >= r.in && v < (r.in + r.size);
-                });
-        }
+        std::vector<RangePair> ranges;      
     };
 
     struct Almanac
