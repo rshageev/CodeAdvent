@@ -43,6 +43,9 @@
     <Filter Include="Source Files\solutions\2025">
       <UniqueIdentifier>{9b108d72-6491-4782-8145-36c97b4fbb5b}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source Files\solutions\2026">
+      <UniqueIdentifier>{23d4e58e-6cf4-4fc8-96bb-4075d7eb7f30}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="CodeAdvent.cpp">
@@ -401,6 +404,9 @@
     </ClCompile>
     <ClCompile Include="utils\Z3.ixx">
       <Filter>Source Files\utils</Filter>
+    </ClCompile>
+    <ClCompile Include="solutions\2026\Task_2026_1.cpp">
+      <Filter>Source Files\solutions\2026</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
