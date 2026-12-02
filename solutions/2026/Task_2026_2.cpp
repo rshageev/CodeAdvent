@@ -21,10 +21,9 @@ namespace
 
     auto Solve_2(const std::filesystem::path& input)
     {
-        std::string prog = ReadText(input);
-
+        const std::string prog = ReadText(input);
         std::unordered_map<char, int> counts;
-        for (char ch : ReadText(input)) {
+        for (char ch : prog) {
             counts[ch]++;
         }
 
@@ -32,23 +31,17 @@ namespace
         size_t current = 0;
         for (size_t i = 0; i < prog.size(); ++i)
         {
-            auto best_itr = counts.begin();
-            size_t best_dist = 0;
-            for (auto itr = counts.begin(); itr != counts.end(); ++itr)
-            {
-                size_t next = waypoints.find(itr->first, current + 1);
-                size_t dist = (next - current);
-                if (dist > best_dist) {
-                    best_itr = itr;
-                    best_dist = dist;
+            for (size_t dist = 6; dist > 0; --dist) {
+                size_t next = current + dist;
+                char next_ch = waypoints[next];           
+                auto& count = counts[next_ch];
+                if (count > 0) {
+                    current = next % 6;
+                    total_dist += dist;
+                    --count;
+                    break;
                 }
             }
-
-            current = (current + best_dist) % 6;
-            if (--best_itr->second == 0) {
-                counts.erase(best_itr);
-            }
-            total_dist += best_dist;
         }
 
         return total_dist;
