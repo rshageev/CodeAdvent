@@ -12,6 +12,8 @@ std::string ReadText(const std::filesystem::path& filename)
         ss << file.rdbuf();
         data = std::move(ss).str();
     }
+    while (data.ends_with('\n'))
+        data.pop_back();
     return data;
 }
 

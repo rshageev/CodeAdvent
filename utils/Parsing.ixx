@@ -58,6 +58,7 @@ export
 			if (success) {
 				out = ::ReadWord(str, delims);
 			}
+			return *this;
 		}
 	};
 }
