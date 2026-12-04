@@ -124,6 +124,8 @@
     <ClCompile Include="solutions\2025\Task_2025_9.cpp" />
     <ClCompile Include="solutions\2026\Task_2026_1.cpp" />
     <ClCompile Include="solutions\2026\Task_2026_2.cpp" />
+    <ClCompile Include="solutions\2026\Task_2026_3.cpp" />
+    <ClCompile Include="solutions\2026\Task_2026_4.cpp" />
     <ClCompile Include="utils\Algorithms.cpp" />
     <ClCompile Include="utils\Algorithms.ixx" />
     <ClCompile Include="utils\Array2D.ixx" />
