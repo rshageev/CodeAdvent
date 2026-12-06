@@ -420,5 +420,8 @@
     <ClCompile Include="solutions\2026\Task_2026_5.cpp">
       <Filter>Source Files\solutions\2026</Filter>
     </ClCompile>
+    <ClCompile Include="solutions\2026\Task_2026_6.cpp">
+      <Filter>Source Files\solutions\2026</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>
