@@ -52,7 +52,6 @@ std::vector<double> SolveSystemEigen(const std::vector<std::vector<double>>& equ
 {
     const size_t eq_count = equations.size();
     const size_t var_count = equations[0].size() - 1;
-    size_t size = equations.size();
 
     Eigen::MatrixXd coeff_mat(eq_count, var_count);
     Eigen::VectorXd res_vec(eq_count);
