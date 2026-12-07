@@ -50,19 +50,21 @@ int64 SolveCRT(std::span<const int64> numbers, std::span<const int64> remainders
 
 std::vector<double> SolveSystemEigen(const std::vector<std::vector<double>>& equations)
 {
+    const size_t eq_count = equations.size();
+    const size_t var_count = equations[0].size() - 1;
     size_t size = equations.size();
 
-    Eigen::Matrix<double, Eigen::Dynamic, Eigen::Dynamic> coeff_mat(size, size);
-    Eigen::Vector<double, Eigen::Dynamic> res_vec(size);
+    Eigen::MatrixXd coeff_mat(eq_count, var_count);
+    Eigen::VectorXd res_vec(eq_count);
 
     for (const auto& [y, eq] : equations | stdv::enumerate) {
-        for (size_t x = 0; x < size; ++x) {
+        for (size_t x = 0; x < var_count; ++x) {
             coeff_mat(y, x) = eq[x];
         }
         res_vec(y) = eq.back();
     }
 
-    Eigen::Vector<double, Eigen::Dynamic> sln = coeff_mat.fullPivLu().solve(res_vec);
+    Eigen::VectorXd sln = coeff_mat.fullPivLu().solve(res_vec);
 
     return { sln.data(), sln.data() + sln.size() };
 }
