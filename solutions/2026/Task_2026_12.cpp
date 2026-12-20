@@ -14,17 +14,14 @@ namespace
 
     struct RoomDistances
     {
-        std::array<int64, 6> dist;
-
-        int64& operator[](const std::pair<int, int>& sides) {
-            return dist[IndexForPair(sides.first, sides.second)];
-        }
-
-        int64 operator[](const std::pair<int, int>& sides) const {
-            return dist[IndexForPair(sides.first, sides.second)];
+        template<class Self>
+        decltype(auto) operator[](this Self&& self, int side1, int side2) {
+            return std::forward<Self>(self).dist[IndexForPair(side1, side2)];
         }
 
     private:
+        std::array<int64, 6> dist;
+
         static size_t IndexForPair(int a, int b) {
             static constexpr int DistanceIndex[4][4] = {
                 { -1, 0,  1,  2 },
@@ -106,7 +103,7 @@ namespace
             // can move to another side in the same room
             for (int side = 0; side < 4; ++side) {
                 if (side != cur.side) {
-                    if (int64 dist_to = map[cur.cell][{cur.side, side}]; dist_to > 0) {
+                    if (int64 dist_to = map[cur.cell][cur.side, side]; dist_to > 0) {
                         try_queue(cur.cell, side, cur.dist + dist_to);
                     }
                 }
@@ -132,18 +129,18 @@ namespace
 
         {
             auto dist_map = MakeDistMap(map, right_exit, Side::R);
-            room_dist[{Side::R, Side::U}] = dist_map[up_exit][Side::U];
-            room_dist[{Side::R, Side::L}] = dist_map[left_exit][Side::L];
-            room_dist[{Side::R, Side::D}] = dist_map[down_exit][Side::D];
+            room_dist[Side::R, Side::U] = dist_map[up_exit][Side::U];
+            room_dist[Side::R, Side::L] = dist_map[left_exit][Side::L];
+            room_dist[Side::R, Side::D] = dist_map[down_exit][Side::D];
         }
         {
             auto dist_map = MakeDistMap(map, up_exit, Side::U);
-            room_dist[{Side::U, Side::L}] = dist_map[left_exit][Side::L];
-            room_dist[{Side::U, Side::D}] = dist_map[down_exit][Side::D];
+            room_dist[Side::U, Side::L] = dist_map[left_exit][Side::L];
+            room_dist[Side::U, Side::D] = dist_map[down_exit][Side::D];
         }
         {
             auto dist_map = MakeDistMap(map, left_exit, Side::L);
-            room_dist[{Side::L, Side::D}] = dist_map[down_exit][Side::D];
+            room_dist[Side::L, Side::D] = dist_map[down_exit][Side::D];
         }
         return room_dist;
 
@@ -160,26 +157,21 @@ namespace
 
         {
             Array2D<int> dist_map = MakeDistMap(map, right_exit);
-            room_dist[{Side::R, Side::U}] = dist_map[up_exit];
-            room_dist[{Side::R, Side::L}] = dist_map[left_exit];
-            room_dist[{Side::R, Side::D}] = dist_map[down_exit];
+            room_dist[Side::R, Side::U] = dist_map[up_exit];
+            room_dist[Side::R, Side::L] = dist_map[left_exit];
+            room_dist[Side::R, Side::D] = dist_map[down_exit];
         }
         {
             Array2D<int> dist_map = MakeDistMap(map, up_exit);
-            room_dist[{Side::U, Side::L}] = dist_map[left_exit];
-            room_dist[{Side::U, Side::D}] = dist_map[down_exit];
+            room_dist[Side::U, Side::L] = dist_map[left_exit];
+            room_dist[Side::U, Side::D] = dist_map[down_exit];
         }
         {
             Array2D<int> dist_map = MakeDistMap(map, left_exit);
-            room_dist[{Side::L, Side::D}] = dist_map[down_exit];
+            room_dist[Side::L, Side::D] = dist_map[down_exit];
         }
         return room_dist;
     }
-
-    struct RoomC {
-        Array2D<char> rec_map;
-        RoomDistances conn;
-    };
 
     RoomDistances ExpandRoom(const Array2D<char>& map, const std::unordered_map<char, RoomDistances>& all_rooms)
     {
@@ -207,7 +199,7 @@ namespace
             rooms = std::move(rooms_next);
         }
 
-        return rooms['T'][{Side::L, Side::R}];
+        return rooms['T'][Side::L, Side::R];
     }
 
     REGISTER_SOLUTION(2026, 12, 1, Solve_1);
