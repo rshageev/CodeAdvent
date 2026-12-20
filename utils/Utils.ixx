@@ -34,4 +34,16 @@ export
 			return HashCombine(h1, h2);
 		}
 	};
+
+	struct VecHash {
+		template<class T>
+		size_t operator() (const std::vector<T>& vec) const {
+			size_t hash = std::hash<T>{}(vec[0]);
+			for (Point pt : vec | stdv::drop(1)) {
+				size_t pt_hash = std::hash<T>{}(pt);
+				hash = HashCombine(hash, pt_hash);
+			}
+			return hash;
+		}
+	};
 }
