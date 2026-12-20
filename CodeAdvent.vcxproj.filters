@@ -405,6 +405,9 @@
     <ClCompile Include="utils\Z3.ixx">
       <Filter>Source Files\utils</Filter>
     </ClCompile>
+    <ClCompile Include="solutions\2016\Task_2016_2.cpp">
+      <Filter>Source Files\solutions\2016</Filter>
+    </ClCompile>
     <ClCompile Include="solutions\2026\Task_2026_1.cpp">
       <Filter>Source Files\solutions\2026</Filter>
     </ClCompile>
@@ -430,6 +433,9 @@
       <Filter>Source Files\solutions\2026</Filter>
     </ClCompile>
     <ClCompile Include="solutions\2026\Task_2026_11.cpp">
+      <Filter>Source Files\solutions\2026</Filter>
+    </ClCompile>
+    <ClCompile Include="solutions\2026\Task_2026_12.cpp">
       <Filter>Source Files\solutions\2026</Filter>
     </ClCompile>
   </ItemGroup>
